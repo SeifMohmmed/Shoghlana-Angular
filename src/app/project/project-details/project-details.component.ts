@@ -114,7 +114,7 @@ export class ProjectDetailsComponent implements OnInit {
     });
   }
 
-  chat() {
+  chat(freelancerName: string) {
     this.apiErrorMessage = [];
     this.openChat = true;
     const user: User = { name: this.freelancerName };

@@ -8,12 +8,12 @@
       >
         <h5 class="text-center" style="color: #1dbf73">أهلا بك مجددا</h5>
 
-        <!-- ================= EMAIL ================= -->
         <div class="flex-column">
-          <label>البريد الإلكتروني</label>
+          <label for="email">البريد الإلكتروني</label>
         </div>
         <div class="inputForm">
           <svg
+            class="me-1"
             xmlns="http://www.w3.org/2000/svg"
             width="20"
             viewBox="0 0 32 32"
@@ -28,30 +28,31 @@
           <input
             formControlName="email"
             placeholder="البريد الإلكتروني"
+            id="email"
             class="input"
-            type="text"
+            type="email"
           />
         </div>
-        <!-- validation messages -->
-        <span
-          class="text-danger small"
-          *ngIf="LoginForm.get('email')?.touched &&LoginForm.get('email')?.errors?.['required']"
+        <div
+          *ngIf="
+            LoginForm.get('email')?.errors && LoginForm.get('email')?.touched
+          "
+          class="alert alert-danger"
         >
-          البريد الإلكتروني مطلوب
-        </span>
-        <span
-          class="text-danger small"
-          *ngIf="LoginForm.get('email')?.touched &&LoginForm.get('email')?.errors?.['email']"
-        >
-          البريد الإلكتروني غير صالح
-        </span>
+          <p *ngIf="LoginForm.get('email')?.getError('email')" class="m-0">
+            البريد الإلكتروني غير صحيح
+          </p>
+          <p *ngIf="LoginForm.get('email')?.getError('required')" class="m-0">
+            يرجي ادخال البريد الإلكتروني
+          </p>
+        </div>
 
-        <!-- ================= PASSWORD ================= -->
         <div class="flex-column">
-          <label>الرقم السري </label>
+          <label for="password">كلمة السر</label>
         </div>
         <div class="inputForm">
           <svg
+            class="me-1"
             xmlns="http://www.w3.org/2000/svg"
             width="20"
             viewBox="-64 0 512 512"
@@ -66,47 +67,49 @@
           </svg>
           <input
             formControlName="password"
-            placeholder="الرقم السري"
+            placeholder="كلمة السر"
+            id="password"
             class="input"
             type="password"
           />
         </div>
         <p class="p">
           <span class="span"
-            ><a routerLink="/account/forgetpassword"
-              >هل نسيت كلمة السر؟</a
-            ></span
+            ><a routerLink="/forgetpassword">هل نسيت كلمة السر؟</a></span
           >
-
-          <!-- validation messages -->
-          <span
-            class="text-danger small"
-            *ngIf="LoginForm.get('password')?.touched &&LoginForm.get('password')?.errors?.['required']"
-          >
-            الرقم السري مطلوب
-          </span>
-
-          <!-- ================= SUBMIT ================= -->
-          <!-- <button class="button-submit">تسجيل الدخول</button> -->
-          <button
-            class="btn"
-            [disabled]="LoginForm.invalid || isLoading"
-            type="submit"
-          >
-            <i *ngIf="isLoading" class="fa fa-spinner fa-spin"></i>
-            تسجيل الدخول
-          </button>
-
-          <span *ngIf="apiError" class="text-danger">{{ apiError }} </span>
         </p>
 
-        <p class="p">ليس لديك حساب؟ <span class="span">سجل الآن</span></p>
+        <div
+          *ngIf="
+            LoginForm.get('password')?.errors &&
+            LoginForm.get('password')?.touched
+          "
+          class="alert alert-danger"
+        >
+          <p
+            *ngIf="LoginForm.get('password')?.getError('required')"
+            class="m-0"
+          >
+            يرجي ادخال كلمة السر
+          </p>
+        </div>
+
+        <button class="btn" [disabled]="LoginForm.invalid" type="submit">
+          تسجيل الدخول <i *ngIf="isLoading" class="fas fa-spinner fa-spin"></i>
+        </button>
+        <span *ngIf="apiError" class="text-danger">{{ apiError }}</span>
+        <p class="p">
+          ليس لديك حساب؟
+          <span class="span"
+            ><a routerLink="/account/register">سجل الآن</a></span
+          >
+        </p>
         <p class="p line">أو</p>
 
         <div class="flex-row">
           <button class="btn google bg-danger">
-            <i class="fa fa-brands fa-google" aria-hidden="true"></i>" سجل
-            بواسطة جوجل
+            <i class="fa fa-brands fa-google" aria-hidden="true"></i>
+            سجل بواسطة جوجل
           </button>
         </div>
       </form>

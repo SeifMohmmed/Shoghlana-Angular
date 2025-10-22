@@ -82,9 +82,9 @@ export class LoginComponent implements OnInit {
             this.resetForm();
           }
         },
-        error: (err) => {
+        error: (error: { error: { errors: string } }) => {
           this.isLoading = false;
-          this.apiError = err.error?.errors ?? 'حدث خطأ غير متوقع';
+          this.apiError = error.error?.errors ?? 'حدث خطأ غير متوقع';
           this.resetForm();
           // alert(this.apiError);
         },

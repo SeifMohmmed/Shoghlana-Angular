@@ -30,6 +30,7 @@ import { GoogleLoginProvider } from '@abacritt/angularx-social-login';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { SharedModule } from './Shared/Components/shared/shared.module';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 // Factory function for the TranslateHttpLoader
 export function HttpLoaderFactory(http: HttpClient): any {
@@ -75,6 +76,7 @@ export function HttpLoaderFactory(http: HttpClient): any {
         deps: [HttpClient],
       },
     }),
+      NgbModule,
   ],
   providers: [
     // Interceptors
