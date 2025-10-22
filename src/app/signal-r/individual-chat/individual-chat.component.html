@@ -29,6 +29,7 @@
                   'btn-success': user === individualChatService.myName?.name,
                   'btn-dark': user !== individualChatService.myName?.name
                 }"
+                (dblclick)="openPrivateChat(user)"
                 [disabled]="user === individualChatService.myName?.name"
               >
                 {{ user }}

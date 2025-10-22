@@ -4,6 +4,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import Swal from 'sweetalert2';
 import { HttpErrorResponse } from '@angular/common/http';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-forgetpassword',
@@ -17,6 +18,7 @@ export class ForgetpasswordComponent implements OnInit {
   token: string;
   showEmailSent: boolean = false;
   isSubmitting: boolean = false;
+  validationErrors: any = {};
 
   constructor(
     private identityService: IdentityService,
@@ -39,7 +41,7 @@ export class ForgetpasswordComponent implements OnInit {
       next: (res) => {
         console.log(res.isSuccess);
 
-        Swal.fire(res.message, 'info');
+        Swal.fire(res.message);
         this.token = res.token;
         console.log('Token is : ', this.token);
         this.showEmailSent = res.isSuccess;
@@ -47,8 +49,9 @@ export class ForgetpasswordComponent implements OnInit {
       },
       error: (error: HttpErrorResponse) => {
         console.log('Resonse from Error: ', error);
-        Swal.fire('error!', error.message, 'warning');
+        Swal.fire('Error!', error.message, 'warning');
         this.showEmailSent = true;
+        this.isSubmitting = false;
       },
       complete: () => {
         this.isSubmitting = false;
@@ -56,8 +59,19 @@ export class ForgetpasswordComponent implements OnInit {
     });
   }
 
-  resetPassword() {
-    const resetForm = {
+  resetPassword(resetForm: NgForm) {
+    if (resetForm.invalid) {
+      return;
+    }
+    if (!this.token) {
+      Swal.fire(
+        'خطأ',
+        'لم يتم العثور على رمز إعادة تعيين كلمة المرور. الرجاء المحاولة مجدداً.',
+        'warning'
+      );
+      return;
+    }
+    const resetFormData = {
       token: this.token,
       password: this.password,
       confirmPassword: this.confirmPassword,
@@ -65,28 +79,50 @@ export class ForgetpasswordComponent implements OnInit {
 
     this.isSubmitting = true;
 
-    this.identityService.resetPassword(resetForm).subscribe({
+    this.identityService.resetPassword(resetFormData).subscribe({
       next: (res) => {
         console.log(res.isSuccess);
         console.log('response from next: ', res);
+        Swal.fire('تم تغيير كلمة السر بنجاح');
 
         this.showEmailSent = res.isSuccess;
         this.isSubmitting = false;
 
         if (res.isSuccess) {
-          Swal.fire('تم تغيير كلمة السر بنجاح');
           this.router.navigateByUrl('/account/login');
         }
       },
       error: (error: HttpErrorResponse) => {
         console.log('response from error:', error);
+        this.validationErrors = error.error.errors || {};
         Swal.fire('حاول مجددا', 'خطا', 'warning');
 
-        this.showEmailSent = true;
+        this.isSubmitting = false;
       },
       complete: () => {
         this.isSubmitting = false;
       },
     });
+  }
+
+  getPasswordError() {
+    if (this.validationErrors.Password) {
+      return this.validationErrors.Password.join(', ');
+    }
+    return '';
+  }
+
+  getConfirmPasswordError() {
+    if (this.validationErrors.ConfirmPassword) {
+      return this.validationErrors.ConfirmPassword.join(', ');
+    }
+    return '';
+  }
+
+  getTokenError() {
+    if (this.validationErrors.Token) {
+      return this.validationErrors.Token.join(', ');
+    }
+    return '';
   }
 }

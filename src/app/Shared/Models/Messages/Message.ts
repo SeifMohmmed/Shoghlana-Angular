@@ -1,5 +1,5 @@
 export interface Message {
   from: string;
-  tp?: string;
+  to?: string;
   content: string;
 }

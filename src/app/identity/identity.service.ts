@@ -79,7 +79,7 @@ export class IdentityService {
   resetPassword(resetForm: any) {
     return this.http.post<ApiResponse<any>>(
       this.baseURL + 'Auth/reset-password',
-      { resetForm }
+      resetForm
     );
   }
 
